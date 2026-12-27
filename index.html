@@ -21,6 +21,7 @@
     <label for="name">Name</label>
     <input id="name" autocomplete="given-name" required>
     <button>Say hello</button>
+    <button type="reset">Clear</button>
   </form>
   <p id="greeting" role="status"></p>
 </main>
@@ -30,6 +31,10 @@
     const name = document.getElementById('name').value.trim();
     document.getElementById('greeting').textContent =
       name ? `Hello, ${name}! The page works.` : 'Please enter a name.';
+  });
+  document.getElementById('form').addEventListener('reset', () => {
+    document.getElementById('greeting').textContent = '';
+    document.getElementById('name').focus();
   });
 </script>
 </body>

@@ -24,9 +24,15 @@ const { chromium } = require('playwright');
     assert.equal(await submit('<b>Sam</b>'), 'Hello, <b>Sam</b>! The page works.');
     assert.equal(await submit('Sam'), 'Hello, Sam! The page works.');
 
+    await page.getByRole('button', { name: 'Clear' }).click();
+    assert.equal(await page.getByLabel('Name').inputValue(), '');
+    assert.equal(await greeting.textContent(), '');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'name');
+
     const overflows = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     assert.equal(overflows, false, 'page scrolls sideways on a phone');
     assert.deepEqual(errors, []);
+    await submit('Sam');
     if (process.env.SCREENSHOT) await page.screenshot({ path: process.env.SCREENSHOT });
     console.log('All checks passed');
   } finally {
